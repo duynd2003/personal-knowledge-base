@@ -1,6 +1,5 @@
 # Ôn phỏng vấn CTO: Ứng dụng AI trong phát triển phần mềm
 
-
 Dành cho Java Backend Developer ứng tuyển Junior và phát triển năng lực hướng Middle. Các câu trả lời là gợi ý để tự diễn đạt; chỉ nhận là kinh nghiệm thực tế khi bạn thực sự đã làm. Kiến thức nền nằm tại [Ứng dụng AI trong phát triển phần mềm](../knowledge/ai-engineering/ung-dung-ai-trong-phat-trien-phan-mem.md).
 
 ## PHẦN II. 10 CÂU HỎI PHỎNG VẤN CTO VÀ CÂU TRẢ LỜI MẪU
@@ -62,30 +61,14 @@ Nếu có lỗi, em cung cấp log và kết quả test để AI xác định ng
 
 #### Workflow cần ghi nhớ
 
-1
-Understand
-Hiểu nghiệp vụ và luồng code hiện tại.
-2
-Specify
-Xác định yêu cầu và tiêu chí nghiệm thu.
-3
-Design
-Lựa chọn giải pháp và phân tích ảnh hưởng.
-4
-Decompose
-Chia task và xác định dependency.
-5
-Implement
-Giao agent triển khai.
-6
-Verify
-Build, test và kiểm chứng nghiệp vụ.
-7
-Review
-Kiểm tra Git Diff, chất lượng và phạm vi.
-8
-Deliver
-Tạo PR và bàn giao.
+1. **Understand:** Hiểu nghiệp vụ và luồng code hiện tại.
+2. **Specify:** Xác định yêu cầu và tiêu chí nghiệm thu.
+3. **Design:** Lựa chọn giải pháp và phân tích ảnh hưởng.
+4. **Decompose:** Chia task và xác định dependency.
+5. **Implement:** Giao agent triển khai.
+6. **Verify:** Build, test và kiểm chứng nghiệp vụ.
+7. **Review:** Kiểm tra Git Diff, chất lượng và phạm vi.
+8. **Deliver:** Tạo PR và bàn giao.
 
 #### Ví dụ áp dụng vào dự án giao dịch
 
@@ -153,7 +136,8 @@ Bảng phân tích nguyên nhân
 | Không biết kết quả đúng hay sai | Evaluation |
 | Suy luận sai dù đủ thông tin | Model mạnh hơn |
 
-Ví dụ
+**Ví dụ**
+
 Yêu cầu AI sửa công thức tính avgMatchedPrice.
 
 Nếu chỉ yêu cầu “sửa giá trung bình”, AI có thể sử dụng trung bình cộng. Nếu cung cấp công thức trung bình gia quyền, dữ liệu mẫu, kết quả mong muốn và quy tắc làm tròn được nghiệp vụ xác nhận, khả năng hiểu sai sẽ giảm đáng kể.
@@ -239,7 +223,9 @@ Nếu sử dụng nhiều agent, em sẽ quản lý dependency giữa các task,
 
 Nếu áp dụng cho cả team, em muốn bắt đầu từ một service hoặc một nhóm task lặp lại, xây dựng workflow và môi trường test chuẩn rồi đo lường hiệu quả trước khi mở rộng. Em không nghĩ cần tái cấu trúc toàn bộ hệ thống chỉ để phục vụ AI.
 
-Cấu trúc project tham khảo
+**Cấu trúc project tham khảo**
+
+```text
 backend-service/
 ├── README.md
 ├── AGENTS.md
@@ -271,15 +257,20 @@ backend-service/
 │   └── reset-test-data.sh
 ├── docker-compose.yml
 └── pom.xml
+```
+
 Đây là cấu trúc minh họa, không phải cấu trúc bắt buộc. Cần điều chỉnh theo công cụ và kiến trúc hiện tại của project.
-Ví dụ: AI tự kiểm thử API
-Khởi động service và dependency local
-Tạo dữ liệu test bằng seed script
-Gọi API bằng curl hoặc test tool
-Kiểm tra HTTP response và database state
-Đọc log nếu xảy ra lỗi
-Chạy regression test
-Báo cáo kết quả cho developer
+
+**Ví dụ: AI tự kiểm thử API**
+
+1. Khởi động service và dependency local.
+2. Tạo dữ liệu test bằng seed script.
+3. Gọi API bằng curl hoặc test tool.
+4. Kiểm tra HTTP response và database state.
+5. Đọc log nếu xảy ra lỗi.
+6. Chạy regression test.
+7. Báo cáo kết quả cho developer.
+
 Nếu AI có thể thực hiện đầy đủ những bước này thì developer không cần liên tục đóng vai trò trung gian giữa AI và môi trường chạy phần mềm.
 
 #### Điểm sáng cần thể hiện
@@ -317,25 +308,40 @@ Về bảo mật, em cho rằng cần áp dụng Least Privilege và Sandbox. AI
 
 Em muốn tận dụng khả năng tự động hóa của AI nhưng không đánh đổi chất lượng và sự an toàn của hệ thống.
 
-Ví dụ: AI viết cả implementation và test sai
+**Ví dụ: AI viết cả implementation và test sai**
+
 Giả sử nghiệp vụ yêu cầu tính tổng giá trị đơn hàng:
+
+```java
 total = price * quantity;
+```
+
 Nhưng AI triển khai:
+
+```java
 total = price + quantity;
+```
+
 Sau đó AI tự viết test:
+
+```java
 assertEquals(110, calculateTotal(100, 10));
+```
+
 Test có thể pass, nhưng kết quả đúng theo nghiệp vụ phải là 1.000.
 
 Điều này cho thấy test phải được thiết kế dựa trên business rule và expected result, không chỉ dựa trên code mà AI vừa viết.
-TDD — Test-driven Development
-RED
-Viết test chưa pass
-GREEN
-Implement để test pass
-REFACTOR
-Cải thiện code
+
+**TDD — Test-driven Development**
+
+1. **Red:** Viết test chưa pass.
+2. **Green:** Triển khai để test pass.
+3. **Refactor:** Cải thiện code.
+
 TDD giúp AI có một mục tiêu cụ thể và có thể kiểm chứng. Tuy nhiên, test vẫn phải được review để đảm bảo phản ánh đúng yêu cầu.
-Ví dụ từ khóa học Kiro
+
+**Ví dụ từ khóa học Kiro**
+
 Trong khóa học xây dựng ứng dụng AWS, toàn bộ 110 test đều pass nhưng API cập nhật trạng thái vẫn lỗi khi triển khai thực tế.
 
 Nguyên nhân là trường status được sử dụng trực tiếp trong biểu thức cập nhật DynamoDB, trong khi đây là một từ khóa được dành riêng. Fake Database trong môi trường test không phát hiện được lỗi này.
@@ -343,6 +349,7 @@ Nguyên nhân là trường status được sử dụng trực tiếp trong bi�
 Ban đầu, AI đưa ra một giả thuyết sai. Khi có error message thực tế từ DynamoDB, AI mới xác định đúng nguyên nhân và sửa lỗi.
 
 Bài học:
+
 - Unit test không thể thay thế hoàn toàn integration test.
 - Fake hoặc Mock không nhất thiết phản ánh toàn bộ hành vi của hệ thống thực.
 - Debugging phải dựa trên bằng chứng.
@@ -409,24 +416,17 @@ Ví dụ sử dụng model theo từng giai đoạn
 | Review logic quan trọng | Model đủ mạnh, kết hợp test |
 
 Đây là nguyên tắc lựa chọn, không phải bảng xếp hạng cố định. Năng lực model, giá và tính năng hỗ trợ có thể thay đổi theo thời gian.
-Đo lường hiệu quả sử dụng AI
-Mô phỏng năng suất AI
-Thời gian làm thủ công
 
-120 phút
-Thời gian sử dụng AI
+**Ví dụ giả định về thời gian**
 
-25 phút
-Thời gian review và test
+| Công việc | Thời gian |
+| --- | --- |
+| Làm thủ công | 120 phút |
+| Sử dụng AI | 25 phút |
+| Review và test | 20 phút |
+| Sửa lại | 15 phút |
 
-20 phút
-Thời gian sửa lại
-
-15 phút
-Không dùng AI120 phút
-Dùng AI60 phút
-Thời gian tiết kiệm50%
-Số liệu giả định, với chất lượng đầu ra tương đương. Không phải số liệu năng suất thực tế của bạn.
+Tổng thời gian có AI là 60 phút, tiết kiệm 50% so với 120 phút thủ công trong ví dụ này. Số liệu giả định với chất lượng đầu ra tương đương, không phải số liệu thực tế của bạn.
 
 #### Điểm sáng cần thể hiện
 
@@ -447,18 +447,18 @@ Tư tưởng: Optimize cost per successful task — tối ưu chi phí trên m�
 
 ### Câu 8. Em và team đang ở cấp độ ứng dụng AI nào? Làm sao nâng cao cấp độ?
 
-Kiến thức về AI Maturity
+**Kiến thức về AI Maturity**
+
 AI Maturity (mức độ trưởng thành trong ứng dụng AI) có thể được đánh giá thông qua mức độ giao việc, chuẩn hóa, tự động hóa và khả năng kiểm soát chất lượng.
-Level 5 — Controlled Automation
-Tự động hóa nhiều công đoạn với cơ chế kiểm soát và kiểm chứng.
-Level 4 — Standardized Workflow
-Chuẩn hóa Spec, Context, Skill và Workflow trên toàn team.
-Level 3 — Agent Delegation
-Giao một nhiệm vụ có phạm vi và mục tiêu rõ cho agent thực hiện.
-Level 2 — AI Pair Programming
-Developer và AI phối hợp thực hiện task, vẫn cần hướng dẫn từng bước.
-Level 1 — AI Assistance
-Autocomplete, hỏi đáp, giải thích code.
+
+| Cấp độ tham khảo | Mô tả |
+| --- | --- |
+| Level 5 — Controlled Automation | Tự động hóa nhiều công đoạn với cơ chế kiểm soát và kiểm chứng. |
+| Level 4 — Standardized Workflow | Chuẩn hóa Spec, Context, Skill và Workflow trên toàn team. |
+| Level 3 — Agent Delegation | Giao nhiệm vụ có phạm vi và mục tiêu rõ cho agent. |
+| Level 2 — AI Pair Programming | Developer và AI phối hợp, vẫn cần hướng dẫn từng bước. |
+| Level 1 — AI Assistance | Autocomplete, hỏi đáp, giải thích code. |
+
 Khung phân loại tham khảo, không phải tiêu chuẩn chính thức của TCBS hoặc toàn ngành.
 
 #### Câu trả lời mẫu
@@ -575,18 +575,18 @@ Em không đặt mục tiêu tự viết từng dòng code mà đặt mục tiê
 
 Về lâu dài, em muốn trở thành một Software Engineer vừa có nền tảng backend vững, vừa biết tận dụng AI để tăng phạm vi và tốc độ giải quyết vấn đề, đồng thời có khả năng cải thiện phương pháp làm việc cho bản thân và team.
 
-Năm mức độ đọc hiểu code
-Level 1 — Syntax Understanding
-Hiểu từng dòng code làm gì.
-Level 2 — Function Understanding
-Hiểu trách nhiệm, input và output của method.
-Level 3 — Flow Understanding
-Hiểu toàn bộ luồng nghiệp vụ.
-Level 4 — System Understanding
-Hiểu dependency, transaction, concurrency và failure scenario.
-Level 5 — Critical Understanding
-Có thể phản biện, đánh giá trade-off và thay đổi thiết kế.
+**Năm mức độ đọc hiểu code**
+
+| Mức độ | Khả năng |
+| --- | --- |
+| Level 1 — Syntax Understanding | Hiểu từng dòng code làm gì. |
+| Level 2 — Function Understanding | Hiểu trách nhiệm, input và output của method. |
+| Level 3 — Flow Understanding | Hiểu toàn bộ luồng nghiệp vụ. |
+| Level 4 — System Understanding | Hiểu dependency, transaction, concurrency và failure scenario. |
+| Level 5 — Critical Understanding | Phản biện, đánh giá trade-off và thay đổi thiết kế. |
+
 Khung tự đánh giá tham khảo, không phải tiêu chuẩn phân cấp developer.
+
 Không cần ghi nhớ từng dòng code trong toàn bộ repository. Nhưng đối với những luồng mình chịu trách nhiệm, nên hướng tới khả năng hiểu cấp hệ thống và có thể phản biện.
 
 #### Điểm sáng cần thể hiện
@@ -706,13 +706,13 @@ Sau khi các agent hoàn thành, cần tích hợp kết quả, chạy integrati
 
 Em chỉ sử dụng nhiều agent nếu lợi ích về thời gian và chuyên môn hóa lớn hơn chi phí điều phối, context và review.
 
-Orchestrator — Phân công
-Agent phân tích nghiệp vụ
-Agent phân tích database
-Agent phân tích API
-Tổng hợp và thống nhất Design
-Implementation theo dependency
-Integration Test & Human Review
+**Trình tự điều phối:**
+
+1. Orchestrator phân công phân tích nghiệp vụ, database và API.
+2. Tổng hợp kết quả và thống nhất design.
+3. Triển khai theo dependency.
+4. Thực hiện integration test và human review.
+
 Điểm sáng: Hiểu concurrency, dependency, isolation và coordination cost trong việc điều phối agent.
 
 ### 6. Tình huống: AI coding nhanh nhưng developer mất nhiều thời gian review
@@ -772,25 +772,28 @@ CTO có thể bắt đầu từ câu hỏi AI rồi chuyển sang kiểm tra ki�
 
 ### 2. Ví dụ kiến thức nền tảng giúp kiểm chứng AI
 
-Kafka Consumer và Idempotency
-Giả sử consumer nhận một message yêu cầu cập nhật database:
-Kafka Message
-Consumer xử lý nghiệp vụ
-Database Commit thành công
-Consumer crash trước khi commit offset
-Restart → Có thể nhận lại message
+#### Kafka Consumer và Idempotency
+
+Giả sử consumer nhận message yêu cầu cập nhật database:
+
+1. Consumer xử lý nghiệp vụ và commit database thành công.
+2. Consumer gặp sự cố trước khi commit offset.
+3. Sau khi khởi động lại, consumer có thể nhận lại message.
+
 Nếu AI chỉ triển khai database update và commit offset mà không xem xét trường hợp crash giữa hai thao tác thì consumer có thể tạo tác dụng phụ trùng lặp.
 
 Developer cần hiểu At-least-once Delivery (có thể giao message nhiều lần), Idempotency (thực hiện lặp lại không tạo tác dụng phụ ngoài mong muốn), transaction và failure scenario để đánh giá implementation.
 
 Đây là một ví dụ rất tốt để giải thích tại sao kiến thức backend vẫn quan trọng trong thời đại AI.
-Redis Cache
+#### Redis Cache
+
 AI đề xuất sử dụng Redis để tăng hiệu năng API.
 
 Developer cần đặt ra các câu hỏi: Nguồn dữ liệu chuẩn nằm ở đâu? Cache được cập nhật khi nào? TTL bao nhiêu là phù hợp? Chuyện gì xảy ra nếu database cập nhật thành công nhưng cache update thất bại? Có nguy cơ đọc dữ liệu cũ không?
 
 AI có thể đề xuất cache rất nhanh. Nhưng lựa chọn chiến lược cache phải dựa trên yêu cầu về consistency (tính nhất quán), latency (độ trễ) và nghiệp vụ.
-Transaction
+#### Transaction
+
 AI bổ sung @Transactional vào một method Spring Boot.
 
 Developer vẫn cần hiểu transaction boundary, Spring Proxy, rollback behavior, exception và trường hợp gọi method nội bộ trong cùng class.
@@ -802,7 +805,6 @@ Không nên kết luận transaction hoạt động đúng chỉ vì annotation 
 Kiến thức nền tảng không chỉ phục vụ việc viết code. Nó còn phục vụ việc đánh giá những giải pháp mà AI tạo ra.
 
 ## Tài liệu liên quan
-
 
 - [Kafka Consumer](../knowledge/backend/messaging/kafka-consumer.md)
 - [Cách chuẩn bị câu chuyện và ôn tập](chuan-bi-phong-van-ai.md)

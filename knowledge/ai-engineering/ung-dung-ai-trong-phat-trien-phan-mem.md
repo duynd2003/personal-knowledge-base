@@ -10,28 +10,23 @@ related: []
 
 # Ứng dụng AI trong phát triển phần mềm
 
-
 Nội dung do người dùng cung cấp để ôn phỏng vấn, được tổ chức lại theo chủ đề. Các ví dụ và số liệu giả định chỉ dùng minh họa. Khả năng và cách triển khai của từng công cụ có thể thay đổi theo phiên bản.
 
 ## 1. Tư tưởng nền tảng về ứng dụng AI
 
 Để sử dụng AI hiệu quả, không thể chỉ tập trung vào việc viết prompt hay lựa chọn model mạnh. Cần xem AI như một thành phần trong toàn bộ hệ thống phát triển phần mềm.
-Software Engineer
-Hiểu vấn đề, quyết định và chịu trách nhiệm
-Context
-AI cần biết gì?
-Specification
-AI cần xây dựng gì?
-Skill & Tools
-AI thực hiện bằng cách nào?
-Model
-AI có đủ năng lực không?
-AI Agent
-Phân tích, suy luận và thực thi
-Harness & Workflow
-Môi trường, quy trình, công cụ và quyền hạn
-Evaluation & Review
-Kiểm chứng kết quả trước khi bàn giao
+
+| Thành phần | Vai trò |
+| --- | --- |
+| Software Engineer | Hiểu vấn đề, quyết định và chịu trách nhiệm |
+| Context | Thông tin AI cần biết |
+| Specification | Điều AI cần xây dựng |
+| Skill & Tools | Phương pháp và công cụ thực hiện |
+| Model | Năng lực xử lý nhiệm vụ |
+| AI Agent | Phân tích, suy luận và thực thi |
+| Harness & Workflow | Môi trường, quy trình, công cụ và quyền hạn |
+| Evaluation & Review | Kiểm chứng kết quả trước khi bàn giao |
+
 Một model mạnh nhưng thiếu yêu cầu, thiếu context và không có khả năng kiểm thử vẫn có thể tạo ra kết quả kém.
 
 Ngược lại, một model trung bình được giao task rõ ràng, có đầy đủ kiến thức và môi trường kiểm chứng có thể làm việc rất hiệu quả.
@@ -43,14 +38,17 @@ Tư tưởng xuyên suốt: Delegate execution, retain ownership — giao quyề
 ### 2.1. LLM hoạt động như thế nào?
 
 LLM (Large Language Model – mô hình ngôn ngữ lớn) được huấn luyện trên dữ liệu để học các quy luật và mối liên hệ. Phần lớn LLM sinh văn bản bằng cách dự đoán token tiếp theo dựa trên context và những gì đã học.
-Ví dụ minh họa xác suất dự đoánSpring Boot sử dụng Dependency ...
-Injection
-80%
-Management
-15%
-Khác
-5%
-Số liệu giả định. Token được sinh ra tiếp tục trở thành một phần ngữ cảnh cho bước sinh tiếp theo.
+
+Ví dụ minh họa giả định: với đầu vào “Spring Boot sử dụng Dependency ...”, model có thể gán xác suất cho các khả năng tiếp theo như sau:
+
+| Khả năng minh họa | Xác suất giả định |
+| --- | --- |
+| Injection | 80% |
+| Management | 15% |
+| Khác | 5% |
+
+Số liệu chỉ dùng để minh họa. Token được sinh ra tiếp tục trở thành một phần ngữ cảnh cho bước sinh tiếp theo.
+
 Cơ chế này giúp AI có khả năng sinh nội dung và thực hiện suy luận phức tạp, nhưng không tự động đảm bảo kết quả đúng.
 
 Ví dụ, AI có thể sinh một đoạn Java compile thành công nhưng công thức tính toán bên trong sai nghiệp vụ.
@@ -132,6 +130,7 @@ Hãy tưởng tượng bạn đang quản lý một nhân viên mới.
 ### 3.2. Agent khác LLM như thế nào?
 
 LLM là thành phần suy luận và sinh đầu ra. Agent là hệ thống kết hợp LLM với context, công cụ, vòng lặp thực thi và trạng thái để hoàn thành mục tiêu.
+
 Ví dụ: một coding agent đọc source code, phát hiện lỗi, chỉnh sửa implementation, chạy test, đọc stack trace và tiếp tục điều chỉnh.
 
 Đây là Agent Loop (vòng lặp của agent). Vòng lặp cần có điều kiện dừng, giới hạn retry, chi phí và phạm vi thay đổi.
@@ -162,9 +161,9 @@ Khi người dùng yêu cầu kiểm tra trạng thái lệnh, model có thể s
   "arguments": {
     "orderId": "12345"
   }
+}
 ```
 
-}
 Ứng dụng AI tiếp nhận yêu cầu này, kiểm tra tham số, kiểm tra quyền và thực thi công cụ. Kết quả được trả lại cho model để tiếp tục xử lý.
 
 Model không tự có quyền truy cập database chỉ vì nó sinh ra được một đoạn JSON.
@@ -186,7 +185,8 @@ Một prompt tốt không nhất thiết dài, nhưng cần giúp AI không ph�
 Prompt chưa tốt: “Sửa logic Redis cache cho tôi.”
 
 Prompt tốt hơn:
-Phân tích cơ chế cập nhật Redis cache sổ lệnh hiện tại. Xác định những nơi đọc và ghi cache, nguyên nhân có thể gây dữ liệu không nhất quán. Chưa chỉnh sửa code. Đề xuất giải pháp, phạm vi thay đổi và cách kiểm chứng. Giữ nguyên API Contract và không refactor các module không liên quan.
+
+> Phân tích cơ chế cập nhật Redis cache sổ lệnh hiện tại. Xác định những nơi đọc và ghi cache, nguyên nhân có thể gây dữ liệu không nhất quán. Chưa chỉnh sửa code. Đề xuất giải pháp, phạm vi thay đổi và cách kiểm chứng. Giữ nguyên API Contract và không refactor các module không liên quan.
 
 Điểm khác biệt là prompt thứ hai giúp AI hiểu cả mục tiêu, phạm vi và phương pháp kiểm soát công việc.
 
@@ -207,7 +207,7 @@ Nên chia context thành hai nhóm:
 
 Persistent Context có thể lưu trong Steering, AGENTS.md hoặc tài liệu dự án. Task-specific Context được thu thập khi bắt đầu task.
 
-#### Các kỹ thuật quản lý context
+### Các kỹ thuật quản lý context
 
 | Kỹ thuật | Ý nghĩa |
 | --- | --- |
@@ -231,7 +231,8 @@ Trong Kiro, thường được thể hiện qua ba file:
 | design.md | HOW — Giải pháp kỹ thuật như thế nào? |
 | tasks.md | EXECUTION — Triển khai theo những bước nào? |
 
-Ví dụ: sửa công thức giá khớp trung bình
+**Ví dụ: sửa công thức giá khớp trung bình**
+
 Hai lần khớp lệnh:
 
 | Giá | Số lượng |
@@ -239,25 +240,23 @@ Hai lần khớp lệnh:
 | 100 | 10 |
 | 200 | 30 |
 
-Nếu chỉ nói tính trung bình giá, AI có thể sử dụng trung bình cộng:
-\[
-(100+200)/2=150
-\]
-Trong khi trung bình gia quyền theo số lượng trong ví dụ này phải là:
-\[
-\frac{100\times10+200\times30}{40}=175
-\]
+Nếu chỉ nói tính trung bình giá, AI có thể sử dụng trung bình cộng: `(100 + 200) / 2 = 150`.
+
+Trong ví dụ này, trung bình gia quyền theo số lượng là: `(100 × 10 + 200 × 30) / 40 = 175`.
+
 Một Spec tốt cần xác định công thức, dữ liệu đầu vào, quy tắc làm tròn, hành vi khi chưa có khớp lệnh và phạm vi ảnh hưởng.
 
-#### Acceptance Criteria — Tiêu chí nghiệm thu
+### Acceptance Criteria — Tiêu chí nghiệm thu
 
 Là những điều kiện có thể kiểm chứng để xác định task đã đáp ứng yêu cầu hay chưa.
 
 Ví dụ:
+
 - Khi lệnh được khớp nhiều lần, giá trung bình phải được tính theo khối lượng.
 - Khi chưa khớp lệnh, kết quả phải tuân theo quy ước hiện tại của API.
 - Không thay đổi API Contract.
 - Các chức năng hiện tại không bị ảnh hưởng.
+
 Có thể sử dụng Spec đầy đủ cho task phức tạp và một kế hoạch ngắn cho task đơn giản.
 
 Tư tưởng: Chi phí sửa yêu cầu trước khi code thường thấp hơn chi phí sửa lại implementation.
@@ -267,8 +266,10 @@ Tư tưởng: Chi phí sửa yêu cầu trước khi code thường thấp hơn 
 Task Decomposition là phân rã một bài toán lớn thành các nhiệm vụ nhỏ, có phạm vi và kết quả rõ ràng.
 
 Agent Orchestration là điều phối việc thực hiện các nhiệm vụ đó, quản lý dependency và tổng hợp kết quả.
-Ví dụ phân rã task. Chỉ thực hiện song song những phần không có dependency chưa được giải quyết.
-Các pattern phổ biến cần biết
+
+Chỉ thực hiện song song những phần không có dependency chưa được giải quyết.
+
+**Các pattern phổ biến cần biết**
 
 | Pattern | Ý nghĩa |
 | --- | --- |
@@ -288,23 +289,20 @@ Ví dụ, nếu hai agent cùng cần chỉnh sửa một Service class thì kh�
 Harness Engineering là việc xây dựng toàn bộ hệ thống bao quanh agent để nó có thể hiểu, thực thi, kiểm chứng và hoạt động trong phạm vi cho phép.
 
 Ví dụ bạn muốn AI tự test API, nhưng AI không thể khởi động service, không có database test và không biết cách tạo dữ liệu. Khi đó bạn vẫn phải thao tác thủ công cho AI.
-Context
-Source code, tài liệu
-Runtime
-Docker, database test
-Tools
-Terminal, API, MCP
-Test Data
-Fixture, seed data
-Permissions
-Sandbox, phân quyền
-Feedback
-Test, log, compiler
-State
-Tiến độ, checkpoint
-Evaluation
-Tiêu chí đánh giá
-Agent có khả năng tự thực hiện và kiểm chứng task
+
+| Thành phần | Ví dụ |
+| --- | --- |
+| Context | Source code, tài liệu |
+| Runtime | Docker, database test |
+| Tools | Terminal, API, MCP |
+| Test Data | Fixture, seed data |
+| Permissions | Sandbox, phân quyền |
+| Feedback | Test, log, compiler |
+| State | Tiến độ, checkpoint |
+| Evaluation | Tiêu chí đánh giá |
+
+Các thành phần này hỗ trợ agent thực hiện và kiểm chứng task trong phạm vi được cấp quyền.
+
 Context Engineering là một phần của bài toán rộng hơn. Context giúp AI biết thông tin, Harness giúp AI có điều kiện thực hiện và kiểm tra công việc.
 
 Một điểm quan trọng là nhiều cải tiến Harness thực chất đến từ những kỹ thuật Software Engineering truyền thống: Docker, Git, testing, logging, CI/CD, script và phân quyền.
@@ -315,7 +313,7 @@ Evaluation Engineering là thiết kế cách đánh giá kết quả AI hoặc 
 
 Feedback Loop là vòng lặp đưa kết quả thực thi trở lại cho agent để agent có thể điều chỉnh.
 
-#### Các lớp kiểm chứng
+### Các lớp kiểm chứng
 
 | Lớp | Mục đích |
 | --- | --- |
@@ -331,7 +329,7 @@ Test pass chỉ chứng minh những gì test đã kiểm tra. Nếu AI viết s
 
 Vì vậy, expected result phải xuất phát từ business rule độc lập.
 
-#### Evidence-driven Debugging
+### Evidence-driven Debugging
 
 Khi AI gặp bug, không nên để nó liên tục đoán nguyên nhân và sửa code ngẫu nhiên.
 
@@ -354,7 +352,8 @@ Chọn model dựa trên bốn tiêu chí: độ phức tạp, rủi ro, khả n
 Reasoning Effort (mức độ suy luận) có thể được điều chỉnh trên một số model. Không phải tác vụ nào cũng cần mức suy luận cao nhất.
 
 Một chiến lược hữu ích là Strong Planner – Cheap Executor: sử dụng model mạnh để lập kế hoạch, model tiết kiệm để triển khai những task đã rõ ràng.
-Đo hiệu quả thực tế
+
+### Đo hiệu quả thực tế
 
 | Metric | Ý nghĩa |
 | --- | --- |
@@ -366,15 +365,14 @@ Một chiến lược hữu ích là Strong Planner – Cheap Executor: sử d�
 | Human Intervention | Số lần developer phải can thiệp |
 | Cost per Task | Chi phí trên mỗi task hoàn thành |
 
-Ví dụ giả định, chất lượng đầu ra tương đươngLàm thủ công
+Ví dụ giả định với chất lượng đầu ra tương đương:
 
-120 phút
-AI viết nhanh nhưng sửa nhiều
+| Cách thực hiện | Tổng thời gian |
+| --- | --- |
+| Làm thủ công | 120 phút |
+| AI viết nhanh nhưng cần sửa nhiều | 140 phút |
+| AI có Spec và kiểm chứng tốt | 60 phút |
 
-140 phút
-AI có Spec và kiểm chứng tốt
-
-60 phút
 Tư tưởng: Tối ưu chi phí trên mỗi task hoàn thành đúng, không chỉ tối ưu giá token hay tốc độ sinh code.
 
 ## 11. AI Security và Human-in-the-loop
@@ -401,12 +399,10 @@ AI có thể được phép đọc code, chạy test, tạo dữ liệu mẫu tr
 
 - [Tìm hiểu sâu: Steering, Spec, Skill và công cụ của AI Agent](steering-spec-skill-va-agent.md)
 
-
 - [Kafka Consumer](../backend/messaging/kafka-consumer.md)
 - [Câu hỏi phỏng vấn và tình huống](../../interview/ai-trong-software-engineering.md)
 
 ## Tài liệu tham khảo
-
 
 - Tài liệu ôn phỏng vấn do người dùng cung cấp trong cuộc trò chuyện; các ví dụ không mặc định là trải nghiệm đã thực hiện.
 - [MCP: kiến trúc](https://modelcontextprotocol.io/docs/learn/architecture)

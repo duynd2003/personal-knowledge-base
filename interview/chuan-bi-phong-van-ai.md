@@ -1,6 +1,5 @@
 # Chuẩn bị phỏng vấn AI: câu chuyện và ôn tập
 
-
 Thông tin dưới đây được rút từ tài liệu người dùng cung cấp. Tên dự án đã được thay bằng mô tả chung; chỉ kể những việc và kết quả thực sự có thể xác nhận. Không đưa thông tin nội bộ vào câu trả lời phỏng vấn.
 
 ## PHẦN V. STORY BANK — NHỮNG TRẢI NGHIỆM NÊN CHUẨN BỊ
@@ -67,17 +66,14 @@ Các vai trò có thể chồng lấn. CTO vẫn hoàn toàn có thể hỏi sâ
 
 ### 2. Cấu trúc trả lời câu hỏi kỹ thuật
 
-1
-What — Khái niệm là gì?
-2
-Why — Tại sao cần nó?
-3
-How — Áp dụng bằng cách nào?
-4
-Example — Ví dụ dễ hiểu từ công việc.
-5
-Trade-off — Giới hạn và đánh đổi.
+1. **What:** Khái niệm là gì?
+2. **Why:** Tại sao cần nó?
+3. **How:** Áp dụng bằng cách nào?
+4. **Example:** Ví dụ dễ hiểu từ công việc.
+5. **Trade-off:** Giới hạn và đánh đổi.
+
 Ví dụ khi được hỏi MCP là gì:
+
 MCP là giao thức chuẩn giúp ứng dụng AI kết nối với những công cụ và nguồn dữ liệu bên ngoài. Nó giúp giảm việc phải xây dựng tích hợp riêng cho từng ứng dụng AI. Ví dụ, em có thể sử dụng MCP để agent truy cập tài liệu hoặc gọi công cụ chuẩn bị dữ liệu test. Tuy nhiên, không phải thao tác nào cũng cần MCP; nếu terminal và script đã đáp ứng được yêu cầu thì em ưu tiên giải pháp đơn giản hơn.
 
 Câu trả lời này có định nghĩa, mục đích, ví dụ và khả năng cân nhắc đánh đổi.
@@ -85,6 +81,7 @@ Câu trả lời này có định nghĩa, mục đích, ví dụ và khả năng
 ### 3. Điều hướng cuộc phỏng vấn
 
 Không nên đưa toàn bộ kiến thức mình biết vào một câu trả lời. Hãy trả lời trực tiếp rồi nhắc đến một hoặc hai chủ đề mình có thể giải thích sâu.
+
 Ví dụ, nếu bạn tự tin nhất về Context Engineering và Specification Engineering, hãy nhấn mạnh hai chủ đề này khi giải thích cách sử dụng Kiro. Interviewer có thể tiếp tục hỏi về chúng.
 
 Đây là cách tạo điểm gợi mở tự nhiên, không phải né tránh những câu hỏi khó.
@@ -102,6 +99,7 @@ Sử dụng phương pháp STAR-L.
 | Learning | Bài học và cải tiến |
 
 Ví dụ, khi được hỏi về một điểm yếu hoặc thất bại trong việc sử dụng AI:
+
 Trước đây, khi sử dụng AI coding, em thường tập trung vào việc hoàn thành implementation nhanh. Với một số task, em chưa phân tích đủ codebase và yêu cầu ngay từ đầu nên phải trao đổi nhiều lần để AI chỉnh sửa.
 
 Em nhận ra mình cần cải thiện khả năng phân tích và giao việc thay vì chỉ tiếp tục điều chỉnh prompt. Vì vậy, em đang tìm hiểu và hướng tới sử dụng Context Engineering, Spec-driven Development và Acceptance Criteria để phát hiện sự hiểu sai sớm hơn.
@@ -145,8 +143,8 @@ Không cần tự tạo ra kết quả hoặc số liệu chưa đo lường. Kh
 
 ### 2. Mười câu hỏi và những từ khóa cần nhớ
 
-Tiến độ ôn phỏng vấn0/10
-0%
+Đánh dấu từng câu sau khi bạn có thể tự trả lời:
+
 - [ ] Em đang sử dụng AI trong công việc thế nào?
 
 - [ ] Workflow khi nhận task mới?
@@ -172,42 +170,30 @@ Thử tự trả lời, sau đó mở gợi ý. Đánh dấu khi đã giải th�
 ### 3. Phân bổ thời gian ôn tập
 
 Nếu thời gian hạn chế, không cần dành thời gian ngang nhau cho mọi kiến thức.
-Cách sử dụng Kiro, Workflow, Context, Spec
 
-30%
-Agent, Skill, MCP, Harness và tổ chức project
+| Chủ đề | Tỷ lệ gợi ý |
+| --- | --- |
+| Kiro, Workflow, Context, Spec | 30% |
+| Agent, Skill, MCP, Harness và tổ chức project | 25% |
+| Testing, Evaluation và Security | 20% |
+| Chi phí, hiệu quả và AI Maturity | 10% |
+| Tư duy, Ownership và trải nghiệm thực tế | 10% |
+| Kiến thức LLM nền tảng | 5% |
 
-25%
-Testing, Evaluation và Security
-
-20%
-Chi phí, hiệu quả và AI Maturity
-
-10%
-Tư duy, Ownership và trải nghiệm thực tế
-
-10%
-Kiến thức LLM nền tảng
-
-5%
 Phân bổ thời gian đề xuất theo mục tiêu phỏng vấn của bạn, không phải xác suất xuất hiện câu hỏi.
 
 ### 4. Năm điểm sáng quan trọng nhất cần thể hiện trước CTO
 
-Điểm sáng 1 — Ownership
-Em giao implementation cho AI nhưng vẫn làm chủ nghiệp vụ, kiến trúc và chịu trách nhiệm về kết quả.
-Điểm sáng 2 — System Thinking
-Em không xem vấn đề AI làm sai chỉ là vấn đề prompt hoặc model. Em phân tích cả requirement, context, công cụ, môi trường thực thi và cơ chế kiểm chứng.
-Điểm sáng 3 — Engineering Trade-off
-Em không mặc định model mạnh hơn, nhiều agent hơn hoặc tự động hóa nhiều hơn sẽ tốt hơn. Em cân nhắc lợi ích, chi phí, độ phức tạp và rủi ro.
-Điểm sáng 4 — Continuous Improvement
-Em nhận diện được những hạn chế trong phương pháp sử dụng AI hiện tại và chủ động tìm cách cải thiện thông qua Spec, Context, Skill, Harness và Feedback Loop.
-Điểm sáng 5 — Team Productivity
-Em không chỉ quan tâm hoàn thành task cá nhân nhanh hơn mà còn quan tâm khả năng chuẩn hóa kiến thức, công cụ và workflow để nhiều developer có thể tái sử dụng.
+- **Ownership:** Em giao implementation cho AI nhưng vẫn làm chủ nghiệp vụ, kiến trúc và chịu trách nhiệm về kết quả.
+- **System Thinking:** Em không xem vấn đề AI làm sai chỉ là vấn đề prompt hoặc model. Em phân tích cả requirement, context, công cụ, môi trường thực thi và cơ chế kiểm chứng.
+- **Engineering Trade-off:** Em không mặc định model mạnh hơn, nhiều agent hơn hoặc tự động hóa nhiều hơn sẽ tốt hơn. Em cân nhắc lợi ích, chi phí, độ phức tạp và rủi ro.
+- **Continuous Improvement:** Em nhận diện được những hạn chế trong phương pháp sử dụng AI hiện tại và chủ động tìm cách cải thiện thông qua Spec, Context, Skill, Harness và Feedback Loop.
+- **Team Productivity:** Em không chỉ quan tâm hoàn thành task cá nhân nhanh hơn mà còn quan tâm khả năng chuẩn hóa kiến thức, công cụ và workflow để nhiều developer có thể tái sử dụng.
 
 #### TƯ TƯỞNG CUỐI CÙNG CẦN GHI NHỚ
 
 Nếu phải tổng hợp toàn bộ tài liệu thành một câu trả lời thể hiện định hướng của bạn trước CTO, hãy sử dụng nội dung sau:
+
 Em muốn trở thành một Software Engineer có khả năng tận dụng AI để mở rộng năng lực giải quyết vấn đề của mình.
 
 Em không chỉ sử dụng AI để viết code nhanh hơn mà đang tìm hiểu cách cung cấp context, đặc tả yêu cầu, tổ chức workflow và xây dựng môi trường để AI có thể tự thực hiện và kiểm chứng công việc.
@@ -221,7 +207,6 @@ Mục tiêu của em không phải phụ thuộc vào AI để hoàn thành côn
 Lưu ý về tài liệu: File Markdown trước đó mới chứa phần kiến thức nền tảng và năm câu trả lời đầu tiên. Bản trình bày tại đây đã bổ sung đủ 10 câu trả lời, các tình huống vận dụng, kiến thức backend liên quan và phương pháp phỏng vấn. Những workflow nâng cao được trình bày dưới dạng kiến thức và hướng cải thiện, không mặc định là những gì bạn đã triển khai thành công trong công việc.
 
 ## Liên kết
-
 
 - [Câu hỏi phỏng vấn và tình huống](ai-trong-software-engineering.md)
 - [Kiến thức nền về ứng dụng AI](../knowledge/ai-engineering/ung-dung-ai-trong-phat-trien-phan-mem.md)
