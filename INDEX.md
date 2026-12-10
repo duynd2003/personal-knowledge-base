@@ -34,6 +34,8 @@ _Chưa có ghi chú._
 
 ## AI Engineering
 
+- [Steering, Spec, Skill và công cụ của AI Agent](knowledge/ai-engineering/steering-spec-skill-va-agent.md) — kiến thức chuyên sâu và ví dụ thực hành.
+
 - [Ứng dụng AI trong phát triển phần mềm](knowledge/ai-engineering/ung-dung-ai-trong-phat-trien-phan-mem.md) — LLM, agent, context, đặc tả, kiểm chứng và an toàn.
 
 ## Học tập và thực hành
@@ -43,5 +45,6 @@ _Chưa có ghi chú._
 - Bài học từ dự án: [experiences](experiences/)
 - Lộ trình học: [roadmaps](roadmaps/)
 - Ôn tập chủ động: [reviews](reviews/)
+
 
 
